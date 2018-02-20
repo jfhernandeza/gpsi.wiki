@@ -108,6 +108,7 @@ For this example we consider three folds and twelve classes. The multispectral s
 
 In this case, all the pixels of one scene belongs to the same class, so no unique scene in the root folder should exist and, instead of mask files, inside each fold folder, should be a set of folders, each representing one class and, inside of these folders, an unfixed number of files with the scenes (3D-matrices).
 
+```
 -root_folder_of_the_dataset
  |-1
  | |-1
@@ -127,5 +128,6 @@ In this case, all the pixels of one scene belongs to the same class, so no uniqu
  | |-...
  |-3
  | |-...
+ ```
 
 Notice that, even thought the name of the folders must be strictly named with the number of the fold and the class, the name of the files containing the scenes has less restrictions, so important information can be used in the names for tracking purposes.
