@@ -1,8 +1,9 @@
-Welcome to the gpsi wiki!
+Welcome to the GPSI wiki!
 
 Here you will find the instructions on how to use or compile this library.
 
 The package can be either compiled as a NetBeans project, or run directly from the JAR files. In any case, you might need to download the JAR files provided in this [link](http://www.recod.ic.unicamp.br/~jalbarracin/gpsi/gpsi.zip).
+
 
 ## Dependencies
 
@@ -26,7 +27,7 @@ If you want to compile the source code, the most straightforward way is to clone
 
 ### Execute
 
-The execution of **gpsi.jar** must include some arguments to work. Here is a [StackOverflow entr0]y(https://stackoverflow.com/questions/9883918/how-change-build-options-in-netbeans) that quickly shows how to add arguments in execution time of the project.
+The execution of **gpsi.jar** must include some arguments to work. Here is a [StackOverflow entry](https://stackoverflow.com/questions/9883918/how-change-build-options-in-netbeans) that quickly shows how to add arguments in execution time of the project.
 
 If you go for the command-line option, make sure that you have the next file structure:
 
@@ -67,4 +68,64 @@ The flags **-dataset** and **-out** are mandatory, so you always have to specify
 
 Here are some comments of the non-self-explanatory flags:
 
-+ **-val** asks whether to use the correction strategy with validation set proposed by [Torres et al. 2016]()
++ **-val** asks whether to use the correction strategy with validation set proposed by [Torres et al. 2016](https://www.sciencedirect.com/science/article/pii/S0031320308001623)
+
+#### Dataset Structure
+
+The GPSI library supports MATLAB datafiles, as most of the [commonest hyperspectral datasets](http://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes) follow this format. The hyperspectral scene is read from a 3-dimensional matrix of float type, whose dimensions are *height \* width \* n_bands*, the gorundtruth is read from 2-dimensional binary matrices whose dimensions are *height \* width*, so each class must have its associated binary matrix. Additionally, the library demands the data to be separated by folds in explicit folders.
+
+Masks are necessary only when not all the pixels of the scene belong to the same class. In the case where all the pixels of the scene have the same class, the library admits the use of various scenes (3D-matrices).
+
+##### Directory structure for one-scene dataset
+
+In this case, the same scene has pixels that either belong to different classes or do not belong to anyone.
+
+```
+-root_folder_of_the_dataset
+ |-1
+ | |-1.mat
+ | |-2.mat
+ | |-3.mat
+ | |-4.mat
+ | |-5.mat
+ | |-6.mat
+ | |-7.mat
+ | |-8.mat
+ | |-9.mat
+ | |-10.mat
+ | |-11.mat
+ | |-12.mat
+ |-2
+ | |-...
+ |-3
+ | |-...
+ |-img.mat
+```
+
+For this example we consider three folds and twelve classes. The multispectral scene (3D-matrix) is in the file *img.mat*, at the root folder. Each fold is represented one folder, and each of the folders contains one MATLAB data file per class, containing the masks for each of the classes. The naming conventions are rigid, so it must be followed strictly: the scene must have the name *img.mat*, the folders representing the folds must be named with a number from one to the number of classes, without gaps, and so the masks within each folder.
+
+##### Directory structure for miltiple-scene dataset
+
+In this case, all the pixels of one scene belongs to the same class, so no unique scene in the root folder should exist and, instead of mask files, inside each fold folder, should be a set of folders, each representing one class and, inside of these folders, an unfixed number of files with the scenes (3D-matrices).
+
+-root_folder_of_the_dataset
+ |-1
+ | |-1
+ | | |-my_first_scene_of_class_one.mat
+ | | |-my_second_scene_of_the_same_class.mat
+ | | |-my_third_scene.mat
+ | | |-...
+ | |-2
+ | | |-...
+ | |-3
+ | | |-...
+ | |-4
+ | | |-...
+ | |-5
+ | | |-...
+ |-2
+ | |-...
+ |-3
+ | |-...
+
+Notice that, even thought the name of the folders must be strictly named with the number of the fold and the class, the name of the files containing the scenes has less restrictions, so important information can be used in the names for tracking purposes.
