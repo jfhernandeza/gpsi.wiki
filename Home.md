@@ -40,7 +40,7 @@ If you go for the command-line option, make sure that you have the next file str
 ```
 The execution command is:
 
-    $ java -jar gpsi.jar <list of arguments>
+    $ java -jar gpsi.jar <list of arguments> <list of classes>
 
 #### Arguments
 
@@ -69,6 +69,12 @@ The flags **-dataset** and **-out** are mandatory, so you always have to specify
 Here are some comments of the non-self-explanatory flags:
 
 + **-val** asks whether to use the correction strategy with validation set proposed by [Torres et al. 2016](https://www.sciencedirect.com/science/article/pii/S0031320308001623)
+
+After all the flags, you can include the list of classes involved in the algorithm. You must provide only the numbers of the classes in increasing order, e.g.,
+
+    $ java -jar gpsi.jar -dataset /path/to/dataset/ -out /output/path/ 1 2 4
+
+Considers only the classes 1, 2 and 4.
 
 #### Dataset Structure
 
